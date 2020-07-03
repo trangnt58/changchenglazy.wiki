@@ -3,7 +3,7 @@ Output: billingAddressOptions
 
 # Step 1 : Get all order receiver company  + format with bill info
 
-- Filter order receiver company has related with billing address, 
+- Filter order receiver company has related with billing address (billing_address_id != null)
 - add more info (as payment_base_date, bill_payment_date.day = bill_payment_date_day) save to variable checkingOrderReceiverCompany
 -  if length === 0 => return []
 Result 
