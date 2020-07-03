@@ -1,4 +1,5 @@
 Input: selectedMonth
+
 Output: billingAddressOptions
 
 # Step 1 : Get all order receiver company  + format with bill info
@@ -36,13 +37,23 @@ cargoMatched = [
 - checkingOrderReceiverCompanyIds = Object.keys(checkingOrderReceiverCompanyKeyValue)
 - function ```checkIsInRangeOfBillBySelectedDate = () => true/false```
 - Loop in matched cargo
+
 + check field `order_receiver_company`. 
+
 ---- If it is not included in ```checkingOrderReceiverCompanyIds```, break this item
+
 ---- If it is company has bill_address_id in billAddressIds, break this item
+
 ---- If it is included ```checkingOrderReceiverCompanyIds```, 
-----------Get comparedDate: ```comparedDate = payment_base_date === 'DEPARTURE_DATE' ? matchedCargo.departure_date : matchedCargo.arrival_date```
---------- Compare date: call function `checkIsInRangeOfBillBySelectedDate(comparedDate) ` 
+
+----------Get comparedDate: ```comparedDate = payment_base_date === 'DEPARTURE_DATE' ? matchedCargo.departure_date : 
+
+matchedCargo.arrival_date```
+
+--------- Compare date: call function `checkIsInRangeOfBillBySelectedDate(comparedDate) `
+ 
 -----------------If result = true => push to billAddressIds
+
 -----------------If false, break
 
 - Format billAddressIds to billingAddressOptions
